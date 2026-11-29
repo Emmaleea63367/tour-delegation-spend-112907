@@ -1,0 +1,179 @@
+{
+  "sources": {
+    "delegation": [
+      {
+        "id": "T-56",
+        "kind": "tour",
+        "owner": "guest-du",
+        "company": "island-crew"
+      },
+      {
+        "id": "permit-5",
+        "kind": "permit",
+        "owner": "guest-du",
+        "tour": "T-56",
+        "recipient": "island-crew",
+        "actions": [
+          "shuttle-change"
+        ],
+        "limit": 9000,
+        "currency": "CNY",
+        "fromTime": 5,
+        "toTime": 60
+      },
+      {
+        "id": "leader-5",
+        "kind": "appointment",
+        "tour": "T-56",
+        "company": "island-crew",
+        "actor": "lead-yin",
+        "fromTime": 10,
+        "toTime": 45
+      },
+      {
+        "id": "leader-6",
+        "kind": "appointment",
+        "tour": "T-56",
+        "company": "island-crew",
+        "actor": "lead-xu",
+        "fromTime": 35,
+        "toTime": 85
+      },
+      {
+        "id": "permit-6",
+        "kind": "permit",
+        "owner": "guest-du",
+        "tour": "T-56",
+        "recipient": "hill-crew",
+        "actions": [
+          "shuttle-change"
+        ],
+        "limit": 3500,
+        "currency": "CNY",
+        "fromTime": 51,
+        "toTime": 90
+      },
+      {
+        "id": "r-19",
+        "kind": "intent",
+        "actor": "lead-yin",
+        "authority": "permit-5",
+        "quote": "a-17",
+        "value": 6200,
+        "confirmedAt": 37
+      },
+      {
+        "id": "r-23",
+        "kind": "intent",
+        "actor": "lead-xu",
+        "authority": "permit-5",
+        "quote": "b-10",
+        "value": 4100,
+        "confirmedAt": 39
+      }
+    ],
+    "supply-east": [
+      {
+        "id": "a-17",
+        "kind": "quote",
+        "tour": "T-56",
+        "amount": 6200,
+        "currency": "CNY",
+        "expiresAt": 43
+      },
+      {
+        "id": "a-18",
+        "kind": "quote",
+        "tour": "T-56",
+        "amount": 7400,
+        "currency": "CNY",
+        "expiresAt": 65
+      }
+    ],
+    "supply-west": [
+      {
+        "id": "b-10",
+        "kind": "quote",
+        "tour": "T-56",
+        "amount": 4100,
+        "currency": "CNY",
+        "expiresAt": 55
+      },
+      {
+        "id": "b-11",
+        "kind": "quote",
+        "tour": "T-56",
+        "amount": 2100,
+        "currency": "CNY",
+        "expiresAt": 62
+      }
+    ]
+  },
+  "scripts": {
+    "supply-east": {
+      "booking-reply": {
+        "r-19": [
+          {
+            "status": 503,
+            "body": {
+              "reference": "r-19",
+              "status": "unknown"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-19",
+              "receivedAt": 40,
+              "status": "accepted",
+              "amount": 6200
+            }
+          }
+        ]
+      },
+      "cancellation": {
+        "r-19": [
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-19",
+              "status": "requested"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-19",
+              "status": "cancelled",
+              "at": 56
+            }
+          }
+        ]
+      }
+    },
+    "supply-west": {
+      "booking-reply": {
+        "r-23": [
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-23",
+              "status": "not-accepted"
+            }
+          }
+        ],
+        "r-24": [
+          {
+            "status": 200,
+            "body": {
+              "reference": "r-24",
+              "receivedAt": 48,
+              "status": "accepted",
+              "amount": 2100
+            }
+          }
+        ]
+      }
+    }
+  }
+}
